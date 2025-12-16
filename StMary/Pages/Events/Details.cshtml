@@ -1,0 +1,10 @@
+﻿@page "{EventName?}"
+@model StMary.Pages.Events.DetailsModel
+@using StMary.Models
+@{
+    ViewData["Title"] = "Details";
+    
+}
+<partial name="Partials/_PageTitle1" model="Model.PageTitle" />
+<partial name="Partials/_SidebarPageContainer" model="Model.SchoolEvents" />
+@* <partial name="Partials/_RelatedPosts" model="Model.PageTitle" /> *@

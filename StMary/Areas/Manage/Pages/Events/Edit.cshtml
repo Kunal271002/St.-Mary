@@ -1,0 +1,100 @@
+﻿@page
+@model StMary.Areas.Manage.Pages.Events.EditModel
+
+@{
+    ViewData["Title"] = "Edit School Event";
+    
+}
+<h4>Edit School Event</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="SchoolEvent.Id" />
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.DetailId" class="control-label"></label>
+                <input asp-for="SchoolEvent.DetailId" class="form-control" />
+                <span asp-validation-for="SchoolEvent.DetailId" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.Title" class="control-label"></label>
+                <input asp-for="SchoolEvent.Title" class="form-control" />
+                <span asp-validation-for="SchoolEvent.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.Description" class="control-label"></label>
+                <input asp-for="SchoolEvent.Description" class="form-control" />
+                <span asp-validation-for="SchoolEvent.Description" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.ImageUrl" class="control-label"></label>
+                <input asp-for="SchoolEvent.ImageUrl" class="form-control" />
+                <span asp-validation-for="SchoolEvent.ImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.VideoThumbnail" class="control-label"></label>
+                <input asp-for="SchoolEvent.VideoThumbnail" class="form-control" />
+                <span asp-validation-for="SchoolEvent.VideoThumbnail" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.VideoUrl" class="control-label"></label>
+                <input asp-for="SchoolEvent.VideoUrl" class="form-control" />
+                <span asp-validation-for="SchoolEvent.VideoUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.VideoTitle" class="control-label"></label>
+                <input asp-for="SchoolEvent.VideoTitle" class="form-control" />
+                <span asp-validation-for="SchoolEvent.VideoTitle" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.VideoDescription" class="control-label"></label>
+                <input asp-for="SchoolEvent.VideoDescription" class="form-control" />
+                <span asp-validation-for="SchoolEvent.VideoDescription" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.Quote" class="control-label"></label>
+                <input asp-for="SchoolEvent.Quote" class="form-control" />
+                <span asp-validation-for="SchoolEvent.Quote" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.QuoteAuthor" class="control-label"></label>
+                <input asp-for="SchoolEvent.QuoteAuthor" class="form-control" />
+                <span asp-validation-for="SchoolEvent.QuoteAuthor" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.CreatedAt" class="control-label"></label>
+                <input asp-for="SchoolEvent.CreatedAt" class="form-control" />
+                <span asp-validation-for="SchoolEvent.CreatedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="SchoolEvent.ModifiedAt" class="control-label"></label>
+                <input asp-for="SchoolEvent.ModifiedAt" class="form-control" />
+                <span asp-validation-for="SchoolEvent.ModifiedAt" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section PageScripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

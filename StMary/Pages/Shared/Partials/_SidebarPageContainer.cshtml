@@ -1,0 +1,243 @@
+﻿@using StMary.Models
+@model SchoolEvent
+<!-- Sidebar Page Container -->
+<div class="sidebar-page-container">
+    <div class="auto-container">
+        <div class="row clearfix">
+
+            <!-- Content Side -->
+            <div class="content-side col-lg-12 col-md-12 col-sm-12">
+                <div class="blog-detail">
+                    <div class="blog-detail_inner">
+                        <div class="blog-detail_image">
+                            <img src="@Model.ImageUrl" alt="">
+                        </div>
+                        <div class="blog-detail_content">
+                            <div class="blog-detail_author-outer d-flex align-items-center flex-wrap">
+                                <div class="blog-detail-author d-flex align-items-center flex-wrap">
+                                    <div class="blog-detail-author-image">
+                                        <img src="@Model.ImageUrl" alt="">
+                                    </div>
+                                    <i>By</i> @Model.Author.Name
+                                </div>
+                                <ul class="blog-detail-meta d-flex align-items-center flex-wrap">
+                                    <li><span class="icon fa-regular fa-calendar fa-fw"></span>@Model.CreatedAt.ToLocalTime().ToString("dd-MMM-yyyy")</li>
+                                    <li>
+                                        <span class="icon fa-regular fa-comment-dots fa-fw"></span>7 days ago
+                                    </li>
+                                </ul>
+                            </div>
+                            <h3 class="blog-detail_heading">@Model.Title</h3>
+                            @Html.Raw(Model.Description)
+                            <blockquote>
+                                <i class="fa-solid fa-quote-left fa-fw"></i>
+                                "@Model.Quote"
+                                <div class="d-flex justify-content-end">
+                                    <span>@Model.QuoteAuthor</span>
+                                </div>
+                            </blockquote>
+                            <div class="video-box">
+                                <img src="@Model.ImageUrl" alt="">
+                                <a href="@Model.VideoUrl"
+                                   class="lightbox-video overlay-box">
+                                    <span class="fa-solid fa-play fa-fw">
+                                        <i class="ripple"></i>
+                                    </span>
+                                </a>
+                            </div>
+                            <h3>@Model.VideoTitle</h3>
+                            @Html.Raw(Model.VideoDescription)
+                            <!-- Post Share Options-->
+                            <div class="post-share-options">
+                                <div class="post-share-inner d-flex justify-content-between flex-wrap">
+                                    <div class="post-tags">
+                                        @if (Model.Tags != null)
+                                        {
+                                            foreach (var tag in Model.Tags)
+                                            {
+                                                <a href="@tag.Url ?? #">@tag.Title</a>
+                                            }
+                                        }
+                                        @* <a href="#">Leadership</a>
+                                        <a href="#">Leadership</a>
+                                        <a href="#">Camper</a> *@
+                                    </div>
+                                    <ul class="social-links">
+                                        @if (Model.SocialLinks != null)
+                                        {
+                                            foreach (var link in Model.SocialLinks)
+                                            {
+                                                <li><a href="@link.Url??#" class="@link.Icon??null"></a></li>
+                                            }
+                                        }
+                                        @* <li><a href="#" class="fa-brands fa-facebook-f fa-fw"></a></li>
+                                        <li><a href="#" class="fa-brands fa-twitter fa-fw"></a></li>
+                                        <li><a href="#" class="fa-brands fa-google fa-fw"></a></li>
+                                        <li><a href="#" class="fa-brands fa-dribbble fa-fw"></a></li> *@
+                                    </ul>
+                                </div>
+                            </div>
+
+                            <!-- Author Box -->
+                            <div class="blog-author_box">
+                                <div class="blog-author-box_inner">
+                                    <div class="blog-author-box_content">
+                                        <div class="blog-author-box_image">
+                                            <img src="@Model.Author.ImageUrl" alt="">
+                                        </div>
+                                        <h5>@Model.Author.Name</h5>
+                                        <div class="blog-author_box-designation">@Model.Author.Designation</div>
+                                        <div class="blog-author_box-text">
+                                            @Html.Raw(Model.Author.Description)
+                                        </div>
+                                        <!-- <div class="blog-author_signature"><img
+                                                src="~/images/icons/signature.png" alt=""></div> -->
+                                    </div>
+                                </div>
+                            </div>
+
+                            <!-- Comment Form -->
+                            <!-- <div class="comment-form_outer">
+                                <div class="group-title">
+                                    <h3>Leave a Comment</h3>
+                                    <div class="form-text">Your email address will not be published. Required
+                                        fields are marked *</div>
+                                </div> -->
+                            <!-- Comment Form -->
+                            <!-- <div class="comment-form">
+                                    <form method="post" action="blog.html">
+                                        <div class="row clearfix">
+
+                                            <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                                                <label>Name*</label>
+                                                <input type="text" name="username">
+                                            </div>
+
+                                            <div class="col-lg-6 col-md-6 col-sm-12 form-group">
+                                                <label>Email*</label>
+                                                <input type="text" name="username">
+                                            </div>
+
+                                            <div class="col-lg-12 col-md-12 col-sm-12 form-group">
+                                                <label>Type Comment here*</label>
+                                                <textarea class="" name="message"></textarea>
+                                            </div>
+
+                                            <div class="col-lg-12 col-md-12 col-sm-12 form-group"> -->
+                            <!-- Button Box -->
+                            <!-- <button type="submit" class="theme-btn btn-style-one">
+                                                    <span class="btn-wrap">
+                                                        <span class="text-one">submit now <i
+                                                                class="fa-solid fa-angle-right fa-fw"></i></span>
+                                                        <span class="text-two">submit now <i
+                                                                class="fa-solid fa-angle-right fa-fw"></i></span>
+                                                    </span>
+                                                </button>
+                                            </div>
+
+                                        </div>
+                                    </form>
+                                </div> -->
+                            <!-- End Default Form -->
+                            <!-- </div> -->
+                            <!--End Comment Form -->
+
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Sidebar Side -->
+            <!-- <div class="sidebar-side col-lg-4 col-md-12 col-sm-12">
+            <aside class="sidebar">
+                <div class="sidebar-inner">
+
+                    <!-- Search Widget -->
+            <!-- <div class="sidebar-widget search-box">
+                        <div class="widget-content">
+                            <h5 class="sidebar-widget_title">Search Here</h5>
+                            <form method="post" action="contact.html">
+                                <div class="form-group">
+                                    <input type="search" name="search-field" value="" placeholder="Search..." required="">
+                                    <button type="submit"><span class="icon fa fa-search"></span></button>
+                                </div>
+                            </form>
+                        </div>
+                    </div> -->
+            <!-- Post Widget -->
+            <!-- <div class="sidebar-widget post-widget">
+                        <div class="widget-content">
+                            <h5 class="sidebar-widget_title">Latest Post</h5>
+
+                            <div class="post">
+                                <div class="thumb"><a href="blog-detail.html"><img src="~/images/resource/post-thumb-1.jpg" alt=""></a></div>
+                                <h6><a href="blog-detail.html">Building Lifelong Friendships and Camaraderie</a></h6>
+                                <ul class="post-meta">
+                                    <li>By Admin</li>
+                                    <li>6 min read</li>
+                                </ul>
+                            </div>
+
+                            <div class="post">
+                                <div class="thumb"><a href="blog-detail.html"><img src="~/images/resource/post-thumb-2.jpg" alt=""></a></div>
+                                <h6><a href="blog-detail.html">Sustainable Practices for a Greener Experience</a></h6>
+                                <ul class="post-meta">
+                                    <li>By Admin</li>
+                                    <li>6 min read</li>
+                                </ul>
+                            </div>
+
+                            <div class="post">
+                                <div class="thumb"><a href="blog-detail.html"><img src="~/images/resource/post-thumb-3.jpg" alt=""></a></div>
+                                <h6><a href="blog-detail.html">Capturing Moments That Last a Lifetime at Camp</a></h6>
+                                <ul class="post-meta">
+                                    <li>By Admin</li>
+                                    <li>6 min read</li>
+                                </ul>
+                            </div>
+
+                        </div>
+                    </div> -->
+            <!-- Service Widget -->
+            <!-- <div class="sidebar-widget category-widget">
+                        <div class="widget-content">
+                            <h5 class="sidebar-widget_title">Categories</h5>
+                            <ul class="service-list">
+                                <li><a href="#">Startups <span>(03)</span></a></li>
+                                <li><a href="#">Branding <span>(04)</span></a></li>
+                                <li><a href="#">Innovation <span>(02)</span></a></li>
+                                <li><a href="#">Licensing <span>(05)</span></a></li>
+                                <li><a href="#">Business <span>(02)</span></a></li>
+                            </ul>
+                        </div>
+                    </div> -->
+            <!-- Popular Tags -->
+            <!-- <div class="sidebar-widget popular-tags">
+                        <div class="widget-content">
+                            <h5 class="sidebar-widget_title">Tag</h5>
+                            <a href="#">Teamwork</a>
+                            <a href="#">Leadership</a>
+                            <a href="#">Camper</a>
+                            <a href="#">Inventor</a>
+                            <a href="#">Success</a>
+                        </div>
+                    </div>
+
+                </div> -->
+            <!-- Contact Widget -->
+            <!-- <div class="blog-contact-widget" style="background-image:url(/images/resource/contact-widget_bg.jpg)">
+                        <div class="blog-contact-widget_icon">
+                            <i class="flaticon-phone-call"></i>
+                        </div>
+                        <div class="title">Free Call</div>
+                        <a class="blog-contact-widget_phone" href="tel:+02-908-480-20">02 (908) 480-20</a> <br>
+                        <a class="blog-contact-widget_contact" href="contact.html">Contact Us<i class="fa-solid fa-angle-right fa-fw"></i></a>
+                    </div>
+
+                </aside>
+            </div> -->
+
+        </div>
+    </div>
+</div>
+<!-- End Sidebar Page Container -->

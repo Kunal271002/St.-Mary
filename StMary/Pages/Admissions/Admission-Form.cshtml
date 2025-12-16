@@ -1,0 +1,24 @@
+﻿@page "{topic?}"
+@model StMary.Pages.Admissions.Admission_FormModel
+@{
+    ViewData["Title"] = "Admission-Form";
+}
+<partial name="Partials/_PageTitle1" model="Model.PageTitle" />
+<!-- Register One -->
+<section class="register-one">
+    <div class="auto-container">
+        <div class="container bg-white p-4 rounded shadow-sm">
+            <h3>Admission From</h3>
+            <div class="text">
+                Sir /Madam<br />
+                Please admit my son / daughter / ward in Nursery, Kg 1 through 2, Std. 1 through 10.
+            </div>
+            <!-- Admission From -->
+            <div class="register-form">
+                <partial name="Partials/_AdmissionForm" />
+            </div>
+            <!-- Admission From -->
+        </div>
+    </div>
+</section>
+<!-- End Register One -->

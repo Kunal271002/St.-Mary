@@ -1,0 +1,55 @@
+@page
+@model StMary.Manage.Pages.EmailServicesPageModel
+@{
+
+    ViewData["Title"] = "Email Services";
+}
+@section VendorStyles {
+    <link rel="stylesheet" href="~/vendor/libs/select2/select2.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/tagify/tagify.dist.css" />
+    <link rel="stylesheet" href="~/vendor/libs/bootstrap-select/bootstrap-select.dist.css" />
+@*      <link rel="stylesheet" href="~/vendor/libs/typeahead-js/typeahead.dist.css" /> *@
+}
+
+@section VendorScripts {
+    <script src="~/vendor/libs/select2/select2.dist.js"></script>
+    <script src="~/vendor/libs/tagify/tagify.dist.js"></script>
+    <script src="~/vendor/libs/bootstrap-select/bootstrap-select.dist.js"></script>
+@* <script src="~/vendor/libs/typeahead-js/typeahead.dist.js"></script>
+            <script src="~/vendor/libs/bloodhound/bloodhound.dist.js"></script> *@
+}
+
+@section PageScripts {
+    <script src="~/js/forms-selects.dist.js"></script>
+    <script src="~/js/forms-tagify.dist.js"></script>
+@*    <script src="~/js/forms-typeahead.dist.js"></script> *@
+}
+@* ************** Content ************** *@
+<h6 class="mt-2 text-muted">Email Services </h6>
+<div class="card mb-6">
+    <div class="card-body">
+        <h5 class="card-title">Recurring Email Configuration</h5>
+        <div class="card-subtitle mb-3">Sends an email at the specified time daily.</div>
+        <p class="card-text">
+            Use this feature to send out daily admissions form data to the specified email addresses.
+        </p>
+        <div class="card-body">
+            <form method="post">
+                <!-- Email -->
+                <div class="col-md-6 mb-6">
+                    <label for="TagifyEmailList" class="form-label d-block">Recipient Email Address</label>
+                    <input id="TagifyEmailList" name="EmailAddress" class="tagify-email-list" value="info@stmaryenglishschool.ac.in">
+                    <button type="button" class="btn btn-sm rounded-pill btn-icon btn-outline-primary mb-1"> <span class="tf-icons ri-add-line"></span> </button>
+                </div>
+                
+                <div class="form-floating form-floating-outline mb-6">
+                    <input asp-for="Time" class="form-control" type="time" id="html5-time-input">
+                    <label for="html5-time-input">Time: An email will come to the above Inbox daily at this time.</label>
+                </div>
+                <button type="submit" class="btn btn-primary waves-effect waves-light">Submit</button>
+
+                
+            </form>
+        </div>
+    </div>
+</div>

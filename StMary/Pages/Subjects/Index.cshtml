@@ -1,0 +1,9 @@
+﻿@page "{subject?}"
+@using StMary.Pages.Academics.Subjects
+@model StMary.Pages.Academics.Subjects.IndexModel
+@{
+
+    ViewData["Title"] = "SSC Curriculum";
+}
+<partial name="Partials/_PageTitle1" model="Model.PageTitle" />
+<partial name="Partials/_ProgramDetail" model="Model.CurrentArticle" />

@@ -1,0 +1,93 @@
+﻿@page
+@using Microsoft.AspNetCore.Identity
+@using StMary.Data
+@inject SignInManager<MyUser> SignInManager
+@inject UserManager<MyUser> UserManager
+@model StMary.Pages.Admissions.IndexModel
+@{
+    ViewData["Title"] = "Admissions";
+}
+<partial name="Partials/_PageTitle1" model="Model.PageTitle" />
+<!-- Registration One -->
+<section class="registration-one">
+    <div class="registration-one_pattern" style="background-image:url(/images/background/pattern-1.png)">
+    </div>
+    <div class="auto-container">
+        <div class="row clearfix">
+            <!-- Title Column -->
+            <div class="registration-one_title-column col-lg-12 col-md-12 col-sm-12">
+                <div class="registration-one_title-outer">
+                    <!-- Sec Title -->
+                    <div class="sec-title title-anim">
+                        <div class="sec-title_title">Admissions Open for 2024-25</div>
+                        <h2 class="sec-title_heading">
+                            For all children born before <span>30th August 2021</span>
+                        </h2>
+                        <div class="sec-title_text">
+                            Admissions are now open for the academic year. We welcome students from diverse
+                            backgrounds to join our community. For admission inquiries, please register (or login if you have already registered) below:
+                        </div>
+
+
+                        <div class="row">
+                            @if (SignInManager.IsSignedIn(User))
+                            {
+                                    <div>
+                                            <p>You have logged in as @User.Identity?.Name!</p>
+                                            <p>In case you do not wish to use this account, please log out here.</p>                                      
+                                   
+                                        <form class="form-inline" asp-area="Identity" asp-page="/Account/Logout"
+                                              asp-route-returnUrl="@Url.Page("/Index", new { area = "" })">
+                                            <button type="submit" class="nav-link btn btn-link text-dark">Logout</button>
+                                        </form>
+                                    <strong>
+                                        Your previous admission submissions are given below.Please edit the same if required.Kindly donot create new submissions for the same child..
+                                    </strong>
+                                   
+                                    </div>
+                                    
+                                    <div class="row justify-content-center">
+                                    <div class="col-md-12 mb-12">
+
+
+                                    </div>
+                                        <div class="col-md-4 mb-4">
+                                            <div class="form-group">
+                                                <!-- Button Box -->
+                                                <a asp-page="/Admissions/Admission-Form" class="btn-style-one submit-btn template-btn">                                                
+                                                    <span class="btn-wrap">
+                                                            <span class="text-one">Proceed to admission form</span>
+                                                            <span class="text-two">Proceed to admission form</span>
+                                                    </span>                                                
+                                                </a>
+                                            </div>
+                                        </div>
+                                    </div>
+                            }
+                            else
+                            {
+                                    <div>
+                                        <a asp-area="Identity" asp-page="/Account/Register" class="theme-btn btn-style-three">
+                                            <span class="btn-wrap">
+                                                <span class="text-one">Register</span>
+                                                <span class="text-two">Register</span>
+                                            </span>
+                                        </a>
+                                    </div>
+                                    <div>
+                                        <a asp-area="identity" asp-page="/Account/login" class="theme-btn btn-style-one">
+                                            <span class="btn-wrap">
+                                                <span class="text-one">Login Now</span>
+                                                <span class="text-two">Login Now</span>
+                                            </span>
+                                        </a>
+                                    </div>
+                            }
+                        </div>
+                    </div>
+                </div>
+            </div>
+        </div>
+    </div>
+</section>
+<!-- End Registration One -->

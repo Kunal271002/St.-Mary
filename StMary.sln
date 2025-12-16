@@ -1,0 +1,57 @@
+﻿
+Microsoft Visual Studio Solution File, Format Version 12.00
+# Visual Studio Version 17
+VisualStudioVersion = 17.12.35527.113
+MinimumVisualStudioVersion = 10.0.40219.1
+Project("{FAE04EC0-301F-11D3-BF4B-00C04F79EFBC}") = "StMary", "StMary\StMary.csproj", "{2725C05F-B6B4-40A8-8AB2-9316BF0F198F}"
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "html", "html", "{E76C01BE-BC0A-4613-A4B1-7DF2A7BF1035}"
+	ProjectSection(SolutionItems) = preProject
+		html\about.html = html\about.html
+		html\admission-form.html = html\admission-form.html
+		html\blog-classic.html = html\blog-classic.html
+		html\blog-detail.html = html\blog-detail.html
+		html\blog-sidebar.html = html\blog-sidebar.html
+		html\blog.html = html\blog.html
+		html\contact.html = html\contact.html
+		html\event-detail.html = html\event-detail.html
+		html\events.html = html\events.html
+		html\faq.html = html\faq.html
+		html\gallery.html = html\gallery.html
+		html\index-2.html = html\index-2.html
+		html\index-3.html = html\index-3.html
+		html\index.html = html\index.html
+		html\login.html = html\login.html
+		html\not-found.html = html\not-found.html
+		html\program-detail.html = html\program-detail.html
+		html\program.html = html\program.html
+		html\reset-password.html = html\reset-password.html
+		html\sendemail.php = html\sendemail.php
+		html\team-detail.html = html\team-detail.html
+		html\team.html = html\team.html
+		html\testimonial.html = html\testimonial.html
+	EndProjectSection
+EndProject
+Project("{2150E333-8FDC-42A3-9474-1A3956D46DE8}") = "Solution Items", "Solution Items", "{8EC462FD-D22E-90A8-E5CE-7E832BA40C5D}"
+	ProjectSection(SolutionItems) = preProject
+		ReadMe.md = ReadMe.md
+	EndProjectSection
+EndProject
+Global
+	GlobalSection(SolutionConfigurationPlatforms) = preSolution
+		Debug|Any CPU = Debug|Any CPU
+		Release|Any CPU = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(ProjectConfigurationPlatforms) = postSolution
+		{2725C05F-B6B4-40A8-8AB2-9316BF0F198F}.Debug|Any CPU.ActiveCfg = Debug|Any CPU
+		{2725C05F-B6B4-40A8-8AB2-9316BF0F198F}.Debug|Any CPU.Build.0 = Debug|Any CPU
+		{2725C05F-B6B4-40A8-8AB2-9316BF0F198F}.Release|Any CPU.ActiveCfg = Release|Any CPU
+		{2725C05F-B6B4-40A8-8AB2-9316BF0F198F}.Release|Any CPU.Build.0 = Release|Any CPU
+	EndGlobalSection
+	GlobalSection(SolutionProperties) = preSolution
+		HideSolutionNode = FALSE
+	EndGlobalSection
+	GlobalSection(ExtensibilityGlobals) = postSolution
+		SolutionGuid = {17DB5DEE-0E66-4E30-98AD-C1D8D9A01EEE}
+	EndGlobalSection
+EndGlobal

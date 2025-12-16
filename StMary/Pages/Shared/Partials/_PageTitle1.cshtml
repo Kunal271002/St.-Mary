@@ -1,0 +1,31 @@
+﻿@model StMary.Models.PageTitle
+<!-- Page Title -->
+<section class="page-title">
+    <div class="color-one"></div>
+    <div class="color-two"></div>
+    <div class="color-three"></div>
+    <div class="color-four"></div>
+    <div class="auto-container">
+        <h2>@Model.CurrentTitle</h2>
+        <ul class="bread-crumb clearfix">
+            <li><a href="@Model.ParentUrl"><i class="flaticon-home"></i> @Model.ParentTitle</a></li>
+            <li>@Model.CurrentTitle</li>
+        </ul>
+    </div>
+    <!--Waves Container-->
+    <div>
+        <svg class="waves" xmlns="http://www.w3.org/2000/svg" xmlns:xlink="http://www.w3.org/1999/xlink" viewbox="0 24 150 28" preserveaspectratio="none" shape-rendering="auto">
+            <defs>
+                <path id="gentle-wave" d="M-160 44c30 0 58-18 88-18s 58 18 88 18 58-18 88-18 58 18 88 18 v44h-352z"></path>
+            </defs>
+            <g class="parallaxx">
+                <use xlink:href="#gentle-wave" x="148" y="0" fill="rgba(255,255,255,0.7"></use>
+                <use xlink:href="#gentle-wave" x="100" y="3" fill="rgba(255,255,255,0.5)"></use>
+                <use xlink:href="#gentle-wave" x="70" y="5" fill="rgba(255,255,255,0.3)"></use>
+                <use xlink:href="#gentle-wave" x="48" y="7" fill="#fff"></use>
+            </g>
+        </svg>
+    </div>
+    <!--Waves end-->
+</section>
+<!-- End Page Title -->

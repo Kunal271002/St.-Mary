@@ -1,0 +1,240 @@
+﻿@model StMary.Models.Article
+@{
+    if (Model != null)
+    {
+        <!-- Program Detail -->
+        <section class="program-detail">
+            <div class="auto-container">
+                <!-- Program Block Four -->
+                <div class="program-block_four">
+                    <div class="program-block_four-inner">
+                        <div class="row clearfix">
+                            <!-- Image Column -->
+                            <div class="program-block_four-image_column col-lg-6 col-md-12 col-sm-12">
+                                <div class="program-block_four-image_outer">
+                                    <div class="program-block_four-image">
+                                        <img src="@Model.ArticleImageUrl" alt="">
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- Content Column -->
+                            <div class="program-block_four-content-column col-lg-6 col-md-12 col-sm-12">
+                                <div class="program-block_four-content-outer">
+                                    <h2 class="program-block_four-title">@Model.Title</h2>
+                                    @Model.WriteUp
+                                    <div class="price-box">
+                                        <div class="d-flex align-items-center flex-wrap">
+                                            <!-- Price Author Box -->
+                                            <div class="price-author_box">
+                                                <div class="price-author_box-inner">
+                                                    <div class="price-author_box-image">
+                                                        <img src="@Model.AuthorImageUrl" alt="">
+                                                    </div>
+                                                    <strong>@Model.Author</strong>
+                                                    @Model.Designation
+                                                </div>
+                                            </div>
+                                            <ul class="price-box_list">
+                                                <li><strong>Categories</strong>@Model.Category</li>
+                                                <li><strong>Price</strong>@Model.Value</li>
+                                            </ul>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                        </div>
+                    </div>
+                </div>
+                <!-- End Program Block Four -->
+                <!-- Program Info -->
+                <div class="program-infos">
+                    <div class="row clearfix">
+                        @{
+                            if (Model.Notes != null && Model.Notes.Count > 0)
+                            {
+                                foreach (var Note in Model.Notes)
+                                {
+                                    <!-- Info Block -->
+                                    <div class="info-block_one col-lg-3 col-md-6 col-sm-6">
+                                        <div class="info-block_one-inner">
+                                            <div class="info-block_one-icon flaticon-team"></div>
+                                            <h4 class="info-block_one-title">@Note.Title</h4>
+                                            <div class="info-block_one-text">@Note.WriteUp</div>
+                                        </div>
+                                    </div>
+                                }
+                            }
+                        }
+                    </div>
+                </div>
+                <!-- End Program Info -->
+                @{
+                    if (Model.Activity != null)
+                    {
+                        <!-- Program Block Five -->
+                        <div class="program-block_five">
+                            <div class="program-block_five-inner">
+                                <div class="row clearfix">
+                                    <!-- Content Column -->
+                                    <div class="program-block_five-content-column col-lg-6 col-md-12 col-sm-12">
+                                        <div class="program-block_five-content-outer">
+                                            <h2 class="program-block_five-title">@Model.Activity.Title</h2>
+                                            <p>@Model.Activity.WriteUp</p>
+                                            <div class="row clearfix">
+                                                @{
+                                                    if (Model.Activity.Benefits != null && Model.Activity.Benefits.Count > 0)
+                                                    {
+                                                        <!-- Column -->
+                                                        <div class="column col-lg-6 col-md-6 col-sm-6">
+                                                            <ul class="program-block_five-list">
+                                                                @foreach (var benefit in Model.Activity.Benefits)
+                                                                {
+                                                                    <li><i class="flaticon-check-mark"></i>@benefit.Title</li>
+                                                                }
+                                                            </ul>
+                                                        </div>
+                                                        <!-- Column -->
+                                                    }
+                                                }
+                                            </div>
+                                        </div>
+                                        <!-- Image Column -->
+                                        <div class="program-block_five-image_column col-lg-6 col-md-12 col-sm-12">
+                                            <div class="program-block_five-image_outer">
+                                                <div class="program-block_five-image">
+                                                    <img src="@Model.Activity.Url" alt="">
+                                                </div>
+                                            </div>
+                                        </div>
+                                    </div>
+                                </div>
+                            </div>
+                            <!-- End Program Block Four -->
+                            @if (Model.Activity != null)
+                            {
+                                <!-- Schedule One -->
+                                <div class="schedule-one">
+                                    <!-- Sec Title -->
+                                    <div class="sec-title centered">
+                                        <div class="sec-title_title">@Model.Activity.Title</div>
+                                        <h2 class="sec-title_heading">@Model.Activity.Heading</h2>
+                                    </div>
+                                    <div class="row clearfix">
+                                        @{
+                                            if (Model.Activity.Schedules != null)
+                                            {
+                                                var counts = Model.Activity.Schedules.Count;
+                                                var half = counts / 2;
+                                                <!-- Column 1-->
+                                                <div class="schedule-one_column col-lg-6 col-md-12 col-sm-12">
+                                                    <div class="schedule-one_column-inner">
+                                                        <div class="schedule-one_title">
+                                                            <div class="row clearfix">
+                                                                <div class="column col-lg-6 col-md-6 col-sm-6">
+                                                                    <h4>Hour</h4>
+                                                                </div>
+                                                                <div class="column col-lg-6 col-md-6 col-sm-6">
+                                                                    <h4>Activity</h4>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <ul class="schedule-one_list">
+                                                            @for (int j = 0; j < half; j++)
+                                                            {
+                                                                <li>@Model.Activity.Schedules[j].Hour<span>@Model.Activity.Schedules[j].Description</span></li>
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <!-- Column 1 Ends-->
+                                                <!-- Column 2 -->
+                                                <div class="schedule-one_column col-lg-6 col-md-12 col-sm-12">
+                                                    <div class="schedule-one_column-inner">
+                                                        <div class="schedule-one_title">
+                                                            <div class="row clearfix">
+                                                                <div class="column col-lg-6 col-md-6 col-sm-6">
+                                                                    <h4>Hour</h4>
+                                                                </div>
+                                                                <div class="column col-lg-6 col-md-6 col-sm-6">
+                                                                    <h4>Activity</h4>
+                                                                </div>
+                                                            </div>
+                                                        </div>
+                                                        <ul class="schedule-one_list">
+                                                            @for (int i = half; i < counts; i++)
+                                                            {
+                                                                <li>@Model.Activity.Schedules[i].Hour<span>@Model.Activity.Schedules[i].Description</span></li>
+                                                            }
+                                                        </ul>
+                                                    </div>
+                                                </div>
+                                                <!-- Column 2 Ends-->
+                                            }
+                                        }
+                                    </div>
+                                </div>
+                                <!-- End Schedule One -->
+                                @if (Model.Activity.Benefits != null)
+                                {
+                                    @foreach (var b in Model.Activity.Benefits)
+                                    {
+                                        <!-- Program Block Five -->
+                                        <div class="program-block_five">
+                                            <div class="program-block_five-inner">
+                                                <div class="row clearfix">
+
+                                                    <!-- Image Column -->
+                                                    <div class="program-block_five-image_column col-lg-6 col-md-12 col-sm-12">
+                                                        <div class="program-block_five-image_outer">
+                                                            <div class="program-block_five-image">
+                                                                <img src="@b.BenefitUrl" alt="">
+                                                            </div>
+                                                        </div>
+                                                    </div>
+
+                                                    <!-- Content Column -->
+                                                    <div class="program-block_five-content-column col-lg-6 col-md-12 col-sm-12">
+                                                        <div class="program-block_five-content-outer">
+                                                            <h2 class="program-block_five-title">@b.Title</h2>
+                                                            <p>@b.Description</p>
+                                                            <ul class="program-block_five-list">
+                                                                @if (b.Brief != null)
+                                                                {
+                                                                    foreach (var c in b.Brief)
+                                                                    {
+                                                                        <li><i class="flaticon-check-mark"></i>@c</li>
+
+                                                                    }
+                                                                }
+
+                                                            </ul>
+                                                            <div class="program-block_five-button">
+                                                                <a href="@b.BenefitUrl" class="theme-btn btn-style-one">
+                                                                    <span class="btn-wrap">
+                                                                        <span class="text-one">Know more <i class="flaticon-next-1"></i></span>
+                                                                        <span class="text-two">Know more <i class="flaticon-next-1"></i></span>
+                                                                    </span>
+                                                                </a>
+                                                            </div>
+
+                                                        </div>
+                                                    </div>
+
+                                                </div>
+                                            </div>
+                                        </div>
+                                        <!-- End Program Block Five -->
+                                    }
+
+                                }
+                            }
+                            <partial name="Partials/_Registration2" />
+                        </div>
+                    }
+                }
+            </div>
+        </section>
+        <!-- End Program Detail -->
+    }
+}
+

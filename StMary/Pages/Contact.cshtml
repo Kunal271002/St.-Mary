@@ -1,0 +1,13 @@
+﻿@page
+@model StMary.Pages.ContactModel
+@{
+    ViewData["Title"] = Model.PageTitle;
+}
+<partial name="Partials/_PageTitle1" model="Model.PageTitle" />
+<partial name="Partials/_ContactInfo" model="Model.PageTitle" />
+<partial name="Partials/_ContactForm" model="Model.PageTitle" />
+
+@section PageScripts {
+    <script src="~/js/validate.js"></script>
+
+}

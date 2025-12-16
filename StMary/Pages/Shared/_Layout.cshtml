@@ -1,0 +1,92 @@
+﻿<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>@ViewData["Title"] | St. Mary</title>
+    <!-- Stylesheets -->
+    <link href="~/css/bootstrap.css" rel="stylesheet">
+    <link href="~/css/style.css" rel="stylesheet">
+    <link href="~/css/meanmenu.min.css" rel="stylesheet">
+    <link href="~/css/responsive.css" rel="stylesheet">
+
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@100..900&display=swap" rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Playfair+Display:ital,wght@0,400..900;1,400..900&display=swap"
+          rel="stylesheet">
+    <link href="https://fonts.googleapis.com/css2?family=Lato:ital,wght@0,100;0,300;0,400;0,700;0,900;1,100;1,300;1,400;1,700;1,900&display=swap"
+          rel="stylesheet">
+
+    <link rel="shortcut icon" href="~/images/favicon.png" type="image/x-icon">
+    <link rel="icon" href="~/images/favicon.png" type="image/x-icon">
+
+    <!-- Responsive -->
+    <meta http-equiv="X-UA-Compatible" content="IE=edge">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=0">
+
+    <!--[if lt IE 9]>
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/html5shiv/3.7.3/html5shiv.js"></script><![endif]-->
+    <!--[if lt IE 9]>
+    <script src="js/respond.js"></script><![endif]-->
+</head>
+<body>
+    <div class="page-wrapper">
+
+        <partial name="Partials/_PreLoader" />
+        <partial name="Partials/_Header1" />
+        <partial name="Partials/_Sidebar" />
+        @RenderBody()
+        <partial name="Partials/_Footer" />
+        <partial name="Partials/_SearchPopup" />
+    </div>
+    <!-- End PageWrapper -->
+    @* <script data-cfasync="false" src="../../cdn-cgi/scripts/5c5dd728/cloudflare-static/email-decode.min.js"></script> *@
+    <script src="~/js/jquery.js"></script>
+    <script src="~/js/popper.min.js"></script>
+    <script src="~/js/bootstrap.min.js"></script>
+    <script src="~/js/appear.js"></script>
+    <script src="~/js/parallax.min.js"></script>
+    <script src="~/js/tilt.jquery.min.js"></script>
+    <script src="~/js/jquery.paroller.min.js"></script>
+    <script src="~/js/wow.js"></script>
+    <script src="~/js/swiper.min.js"></script>
+    <script src="~/js/backtotop.js"></script>
+    <script src="~/js/odometer.js"></script>
+    <script src="~/js/parallax-scroll.js"></script>
+
+    <script src="~/js/gsap.min.js"></script>
+    <script src="~/js/SplitText.min.js"></script>
+    <script src="~/js/ScrollTrigger.min.js"></script>
+    <script src="~/js/ScrollToPlugin.min.js"></script>
+    <script src="~/js/ScrollSmoother.min.js"></script>
+
+    <script src="~/js/magnific-popup.min.js"></script>
+    <script src="~/js/nav-tool.js"></script>
+    <script src="~/js/jquery-ui.js"></script>
+    <script src="~/js/jquery.countdown.js"></script>
+    @await RenderSectionAsync("Scripts", required: false)
+    @await RenderSectionAsync("PageScripts", required: false)
+    <script src="~/js/script.js"></script>
+    <script>
+        $(function(){
+            console.log("Page Loaded");
+
+            // document.addEventListener("DOMContentLoaded", function () {
+            //     // Function : Checks for broken links
+            //     const links = document.querySelectorAll("a");
+            //     links.forEach(link => {
+            //         fetch(link.href, { method: 'HEAD' })
+            //             .then(response => {
+            //                 if (!response.ok) {
+            //                     console.error(`Broken link: ${link.href}`);
+            //                 }
+            //             })
+            //             .catch(error => {
+            //                 console.error(`Error checking link: ${link.href}`, error);
+            //             });
+            //     });
+            // });
+        });
+
+    </script>    
+</body>
+</html>

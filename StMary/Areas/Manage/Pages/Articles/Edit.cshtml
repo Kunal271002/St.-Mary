@@ -1,0 +1,87 @@
+﻿@page
+@model StMary.Areas.Manage.Articles.EditModel
+
+@{
+    ViewData["Title"] = "Edit Article";
+}
+<h4>Edit Article</h4>
+<hr />
+<div class="row">
+    <div class="col-md-4">
+        <form method="post">
+            <div asp-validation-summary="ModelOnly" class="text-danger"></div>
+            <input type="hidden" asp-for="Article.Id" />
+            <div class="form-group">
+                
+                <label asp-for="Article.Title" class="control-label"></label>
+                <input asp-for="Article.Title" class="form-control" />
+                <span asp-validation-for="Article.Title" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.ArticleImageUrl" class="control-label"></label>
+                <input asp-for="Article.ArticleImageUrl" class="form-control" />
+                <span asp-validation-for="Article.ArticleImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.WriteUp" class="control-label"></label>
+                <input asp-for="Article.WriteUp" class="form-control" />
+                <span asp-validation-for="Article.WriteUp" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.Author" class="control-label"></label>
+                <input asp-for="Article.Author" class="form-control" />
+                <span asp-validation-for="Article.Author" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.AuthorImageUrl" class="control-label"></label>
+                <input asp-for="Article.AuthorImageUrl" class="form-control" />
+                <span asp-validation-for="Article.AuthorImageUrl" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.Designation" class="control-label"></label>
+                <input asp-for="Article.Designation" class="form-control" />
+                <span asp-validation-for="Article.Designation" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.Category" class="control-label"></label>
+                <input asp-for="Article.Category" class="form-control" />
+                <span asp-validation-for="Article.Category" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.Value" class="control-label"></label>
+                <input asp-for="Article.Value" class="form-control" />
+                <span asp-validation-for="Article.Value" class="text-danger"></span>
+            </div>
+            @* <div class="form-group">
+                
+                <label asp-for="Article.Created" class="control-label"></label>
+                <input asp-for="Article.Created" class="form-control" />
+                <span asp-validation-for="Article.Created" class="text-danger"></span>
+            </div>
+            <div class="form-group">
+                
+                <label asp-for="Article.Modified" class="control-label"></label>
+                <input asp-for="Article.Modified" class="form-control" />
+                <span asp-validation-for="Article.Modified" class="text-danger"></span>
+            </div> *@
+            <div class="form-group">
+                <input type="submit" value="Save" class="btn btn-primary" />
+            </div>
+        </form>
+    </div>
+</div>
+
+<div>
+    <a asp-page="./Index">Back to List</a>
+</div>
+
+@section PageScripts {
+    @{await Html.RenderPartialAsync("_ValidationScriptsPartial");}
+}

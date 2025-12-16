@@ -1,0 +1,76 @@
+﻿@page
+@model StMary.Areas.Manage.Pages.Events.IndexModel
+@{
+    ViewData["Title"] = "School Event Index";    
+}
+<p><a asp-page="Create">Create New School Event</a></p>
+<table class="table">
+    <thead>
+        <tr>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].DetailId)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].Title)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].VideoThumbnail)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].VideoUrl)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].VideoTitle)
+            </th>           
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].Quote)
+            </th>
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].QuoteAuthor)
+            </th>            
+            <th>
+                @Html.DisplayNameFor(model => model.SchoolEvent[0].ModifiedAt)
+            </th>
+            <th></th>
+        </tr>
+    </thead>
+    <tbody>
+@foreach (var item in Model.SchoolEvent) {
+        <tr>
+            <td>
+                @Html.DisplayFor(modelItem => item.DetailId)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.Title)
+            </td>
+            
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.VideoThumbnail)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VideoUrl)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.VideoTitle)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.Quote)
+            </td>
+            <td>
+                @Html.DisplayFor(modelItem => item.QuoteAuthor)
+            </td>
+            
+            <td>
+                @Html.DisplayFor(modelItem => item.ModifiedAt)
+            </td>
+            <td>
+                <a asp-page="./Edit" asp-route-id="@item.Id">Edit</a> |
+                <a asp-page="./Details" asp-route-id="@item.Id">Details</a> |
+                <a asp-page="./Delete" asp-route-id="@item.Id">Delete</a>
+            </td>
+        </tr>
+}
+    </tbody>
+</table>

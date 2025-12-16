@@ -1,0 +1,45 @@
+﻿@using StMary.Models
+@model IList<SchoolEvent>
+<!-- Blog Three -->
+<section class="blog-three">
+    <div class="auto-container">
+        <div class="row clearfix">
+            @{
+                if(Model!=null && Model.Count > 0)
+                {
+                    foreach (var item in Model)
+                    {
+                        <!-- News Block One -->
+                        <div class="news-block_one col-lg-4 col-md-6 col-sm-12">
+                            <div class="news-block_one-inner wow fadeInUp" data-wow-delay="0ms" data-wow-duration="1500ms">
+                                <div class="news-block_one-image">
+                                    <a href="@item.ImageUrl"><img src="@item.ImageUrl" alt="@item.Title"></a>
+                                </div>
+                                <div class="news-block_one-content">
+                                    <ul class="news-block_one-meta">
+                                        <li>@item.Author.Name</li>
+                                        <li>@item.CreatedAt</li>
+                                    </ul>
+                                    <h4 class="news-block_one-title"><a href="~/events/details/@item.DetailId">@item.Title</a></h4>
+                                    <a class="news-block_one-more" href="~/events/details/@item.DetailId">
+                                        Read More <i class="flaticon-next-1"></i>
+                                    </a>
+                                </div>
+                            </div>
+                        </div>
+                    }
+                }
+            }
+        </div>
+        <!-- Styled Pagination -->
+        <ul class="styled-pagination text-center">
+            <li><a href="#" class="active">1</a></li>
+            <li><a href="#">2</a></li>
+            <li><a href="#">3</a></li>
+            <li class="next"><a href="#"><span class="fa-solid fa-angle-right fa-fw"></span></a></li>
+        </ul>
+        <!-- End Styled Pagination -->
+
+    </div>
+</section>
+<!-- End Blog Three -->
